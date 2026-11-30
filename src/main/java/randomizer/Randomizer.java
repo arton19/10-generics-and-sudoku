@@ -1,6 +1,9 @@
 package randomizer;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 /**
  * This class provides utility methods for getting random elements from lists,
@@ -38,7 +41,11 @@ public class Randomizer<Type> {
     public String getRandom(List<String> list) {
         // you can assume that the given list is not empty
 
-        return null; // TODO: implement this method
+        Random random = new Random();
+
+        int kohtaListassa = random.nextInt(list.size());
+
+        return list.get(kohtaListassa); 
     }
 
     /**
@@ -49,7 +56,7 @@ public class Randomizer<Type> {
      * @param list the list to be shuffled (possibly empty)
      */
     public void shuffle(List<String> list) {
-        // TODO: implement this method
+        Collections.shuffle(list);
     }
 
     /**
@@ -62,7 +69,11 @@ public class Randomizer<Type> {
     public List<String> getShuffled(List<String> list) {
         // hint: you can potentially use the shuffle method you implemented earlier...
 
-        return null; // TODO: implement this method
+        List<String> uusiLista = new ArrayList<>(list);
+        
+        shuffle(uusiLista);
+
+        return uusiLista; 
     }
 
     /**
@@ -78,6 +89,8 @@ public class Randomizer<Type> {
     public List<String> getRandomSample(List<String> list, int sampleSize) {
         // You can assume that the sample size is never larger than the list size.
 
-        return null; // TODO: implement this method
+        List<String> uusiLista = getShuffled(list);
+
+        return new ArrayList<>(uusiLista.subList(0, sampleSize));
     }
 }
